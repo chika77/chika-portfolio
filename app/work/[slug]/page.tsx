@@ -2,16 +2,49 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/content/site";
 import { ReturnsFlow, MooveDemo } from "@/components/Demos";
-export function generateStaticParams(){return projects.map(p=>({slug:p.slug}))}
-export default async function Case({params}:{params:Promise<{slug:string}>}){
-  const {slug}=await params; const p=projects.find(x=>x.slug===slug); if(!p) notFound();
-  return(<main><div className="casehero" data-slug={p.slug} style={{backgroundColor:p.color,color:p.color==="var(--cobalt)"?"#fff":"var(--ink)",padding:"40px 0"}}><div className="wrap"><Link href="/">Back to home</Link><h1>{p.title}</h1><p>{p.kicker}</p></div></div>
-  <div className="wrap" style={{paddingTop:40,paddingBottom:60}}>
-    <h2>The problem</h2><p>{p.problem}</p><h2>My role</h2><p>{p.role}</p>
-    <h2>Decisions I made</h2><ul>{p.decisions.map(d=><li key={d}>{d}</li>)}</ul>
-    <h2>What shipped</h2><ul>{p.shipped.map(d=><li key={d}>{d}</li>)}</ul>
-    {p.outcomes.length>0&&<><h2>Verified outcomes</h2><div className="grid">{p.outcomes.map(o=><div className="card" key={o.label}><h3>{o.value}</h3><p>{o.label}</p></div>)}</div></>}
-    {slug==="moove-m360"&&<div className="card" style={{marginTop:30}}><h3>Sample data demo</h3><MooveDemo/></div>}
-    {slug==="jumia-online-returns"&&<div className="card" style={{marginTop:30}}><h3>Illustrative journey</h3><ReturnsFlow/></div>}
-  </div></main>);
+
+export function generateStaticParams() { return projects.map(p => ({ slug: p.slug })); }
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params; const p = projects.find(x => x.slug === slug);
+  return { title: p ? `${p.title} · Chika Enudi` : "Chika Enudi" };
+}
+
+export default async function Case({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params; const p = projects.find(x => x.slug === slug); if (!p) notFound();
+  const i = projects.indexOf(p), next = projects[(i + 1) % projects.length];
+  const [roleTitle, ...roleRest] = p.role.split(". ");
+  return (<>
+    <header className="casehero" data-slug={p.slug} style={{ ["--accent" as string]: p.color }}>
+      <div className="wrap">
+        <Link href="/#work" className="back mono">← cd ..</Link>
+        <p className="eyebrow"><span>case 0{i + 1}</span> {p.kicker}</p>
+        <h1>{p.title}</h1>
+        <p className="lead">{p.preview}</p>
+        <dl className="meta">
+          <div><dt>Role</dt><dd>{roleTitle.split(",")[0]}</dd></div>
+          <div><dt>When</dt><dd>{roleTitle.split(",").slice(1).join(",").trim()}</dd></div>
+          <div><dt>Scope</dt><dd>{roleRest.join(". ")}</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    {p.outcomes.length > 0 && <section className="outcomes-sec"><div className="wrap">
+      <p className="eyebrow"><span>→</span> Verified outcomes</p>
+      <div className="outcomes">{p.outcomes.map(o => <div className="stat spot" key={o.label}><b>{o.value}</b><span>{o.label}</span></div>)}</div>
+    </div></section>}
+
+    <section><div className="wrap case-body">
+      <div className="case-block"><p className="eyebrow"><span>01</span> The problem</p><p className="big-p">{p.problem}</p></div>
+      <div className="case-block"><p className="eyebrow"><span>02</span> Decisions I made</p><ol className="steps">{p.decisions.map(d => <li key={d}>{d}</li>)}</ol></div>
+      <div className="case-block"><p className="eyebrow"><span>03</span> What shipped</p><ul className="shipped">{p.shipped.map(d => <li key={d}>{d}</li>)}</ul></div>
+      {slug === "moove-m360" && <div className="card"><p className="eyebrow"><span>demo</span> Sample data</p><MooveDemo /></div>}
+      {slug === "jumia-online-returns" && <div className="card"><p className="eyebrow"><span>demo</span> Illustrative journey</p><ReturnsFlow /></div>}
+    </div></section>
+
+    <section className="alt"><div className="wrap next">
+      <p className="eyebrow"><span>next</span> Up next</p>
+      <Link href={`/work/${next.slug}`} className="next-link">{next.title} <span aria-hidden>→</span></Link>
+    </div></section>
+  </>);
 }

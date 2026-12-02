@@ -1,0 +1,113 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+
+/* Live Lagos time in the nav. */
+export function LagosClock() {
+  const [t, setT] = useState("");
+  useEffect(() => {
+    const f = () => setT(new Date().toLocaleTimeString("en-GB", { timeZone: "Africa/Lagos", hour: "2-digit", minute: "2-digit" }));
+    f(); const id = setInterval(f, 15000); return () => clearInterval(id);
+  }, []);
+  return <span className="clock" suppressHydrationWarning>Lagos {t || "--:--"} WAT</span>;
+}
+
+/* Fades sections in as they scroll into view, and lights up cards under the cursor. */
+export function Effects() {
+  useEffect(() => {
+    document.documentElement.classList.add("js");
+    const els = document.querySelectorAll<HTMLElement>("[data-reveal]");
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
+    els.forEach(el => io.observe(el));
+    const move = (e: PointerEvent) => {
+      const el = (e.target as HTMLElement)?.closest?.<HTMLElement>(".spot");
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      el.style.setProperty("--my", `${e.clientY - r.top}px`);
+    };
+    window.addEventListener("pointermove", move, { passive: true });
+    return () => { io.disconnect(); window.removeEventListener("pointermove", move); };
+  }, []);
+  return null;
+}
+
+export function CopyEmail({ email }: { email: string }) {
+  const [done, setDone] = useState(false);
+  return (
+    <button className="btn ghost" onClick={async () => { try { await navigator.clipboard.writeText(email); setDone(true); setTimeout(() => setDone(false), 1800); } catch { location.href = `mailto:${email}`; } }}>
+      {done ? "Copied ✓" : "Copy email"}
+    </button>
+  );
+}
+
+/* Rotating word in the hero. */
+export function Rotator({ words }: { words: string[] }) {
+  const [i, setI] = useState(0);
+  useEffect(() => { const id = setInterval(() => setI(x => (x + 1) % words.length), 2200); return () => clearInterval(id); }, [words.length]);
+  return <span className="rotator" aria-live="off"><span key={i} className="rot-word">{words[i]}</span></span>;
+}
+
+type Cmd = { label: string; hint: string; run: () => void };
+
+/* ⌘K / Ctrl+K command palette: the geeky way to get around. */
+export function CommandPalette({ email, cv, linkedin, work }: { email: string; cv: string; linkedin: string; work: { slug: string; title: string }[] }) {
+  const [open, setOpen] = useState(false);
+  const [q, setQ] = useState("");
+  const [sel, setSel] = useState(0);
+  const input = useRef<HTMLInputElement>(null);
+  const router = useRouter();
+  const go = (hash: string) => () => { router.push("/" + hash); };
+  const cmds: Cmd[] = [
+    { label: "Selected work", hint: "section", run: go("#work") },
+    { label: "Now at Wakanow", hint: "section", run: go("#now") },
+    { label: "How I use AI", hint: "section", run: go("#ai") },
+    { label: "Experience", hint: "section", run: go("#experience") },
+    { label: "About me", hint: "section", run: go("#about") },
+    ...work.map(w => ({ label: `Case study: ${w.title}`, hint: "page", run: () => router.push(`/work/${w.slug}`) })),
+    { label: "Email Chika", hint: "contact", run: () => { location.href = `mailto:${email}`; } },
+    ...(linkedin ? [{ label: "Open LinkedIn", hint: "link", run: () => { window.open(linkedin, "_blank"); } }] : []),
+    ...(cv ? [{ label: "Download CV", hint: "file", run: () => { window.open(cv, "_blank"); } }] : []),
+  ];
+  const list = cmds.filter(c => c.label.toLowerCase().includes(q.toLowerCase()));
+
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setOpen(o => !o); }
+      else if (e.key === "Escape") setOpen(false);
+    };
+    const openEv = () => setOpen(true);
+    window.addEventListener("keydown", k); window.addEventListener("open-palette", openEv);
+    return () => { window.removeEventListener("keydown", k); window.removeEventListener("open-palette", openEv); };
+  }, []);
+  useEffect(() => { if (open) { setQ(""); setSel(0); setTimeout(() => input.current?.focus(), 10); } }, [open]);
+
+  if (!open) return null;
+  const pick = (c?: Cmd) => { if (!c) return; setOpen(false); c.run(); };
+  return (
+    <div className="pal-bg" onClick={() => setOpen(false)}>
+      <div className="pal" role="dialog" aria-modal="true" aria-label="Command menu" onClick={e => e.stopPropagation()}>
+        <div className="pal-in"><span aria-hidden>›</span>
+          <input ref={input} value={q} placeholder="Where to? Try “moove” or “cv”" aria-label="Search commands"
+            onChange={e => { setQ(e.target.value); setSel(0); }}
+            onKeyDown={e => {
+              if (e.key === "ArrowDown") { e.preventDefault(); setSel(s => Math.min(s + 1, list.length - 1)); }
+              if (e.key === "ArrowUp") { e.preventDefault(); setSel(s => Math.max(s - 1, 0)); }
+              if (e.key === "Enter") pick(list[sel]);
+            }} />
+          <kbd>esc</kbd></div>
+        <ul role="listbox">
+          {list.length === 0 && <li className="pal-empty">No matches. Even PMs can’t prioritise nothing.</li>}
+          {list.map((c, i) => (
+            <li key={c.label} role="option" aria-selected={i === sel} onMouseEnter={() => setSel(i)} onClick={() => pick(c)}>
+              <span>{c.label}</span><small>{c.hint}</small>
+            </li>))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+export function PaletteButton() {
+  return <button className="kbtn" onClick={() => window.dispatchEvent(new Event("open-palette"))} aria-label="Open command menu"><kbd>⌘</kbd><kbd>K</kbd></button>;
+}
