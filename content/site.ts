@@ -1,7 +1,7 @@
 // EDIT ME: all copy, links and photo paths live here.
 export const site = {
   name: "Chika Enudi",
-  photos: { hero: "/photos/hero.png", about: "/photos/about.jpeg" },
+  photos: { hero: "/photos/hero.jpg", about: "/photos/about.jpeg" },
   cv: "/cv/Chika-Enudi-CV.pdf" as string, // e.g. "/cv/Chika-Enudi-CV.pdf" (drop the file in public/cv)
   links: { email: "chika.enudi@gmail.com", linkedin: "https://www.linkedin.com/in/chika-enudi/", github: "" } as Record<string, string>, // empty = hidden
 };

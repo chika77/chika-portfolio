@@ -127,3 +127,20 @@ export function ThemeToggle() {
     </button>
   );
 }
+
+/* Tap-to-open menu for phones. */
+export function MobileMenu() {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", close); return () => window.removeEventListener("keydown", close);
+  }, [open]);
+  const links = [["Work", "/#work"], ["Now", "/#now"], ["AI", "/#ai"], ["Experience", "/#experience"], ["About", "/#about"], ["Contact", "/#contact"]];
+  return (<>
+    <button className="menu-btn" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mob-menu" onClick={() => setOpen(o => !o)}><i /><i /><i /></button>
+    {open && <div id="mob-menu" className="mob-menu">
+      {links.map(([l, h], i) => <a key={h} href={h} onClick={() => setOpen(false)}>{l}<span>0{i + 1}</span></a>)}
+    </div>}
+  </>);
+}
