@@ -36,7 +36,7 @@ export default function Home(){
     <p>I use AI to organise research, challenge assumptions, and turn product requirements into flows I can test. When a decision depends on how something behaves, I use tools like Claude and Cursor to build a working prototype. I add sample data and test what happens when information is missing or a user takes an unexpected path. That gives design and engineering something concrete to react to before we commit to a build.</p>
     <div className="card"><h3>Delivery planner</h3><p>A demonstration inspired by my Careem delivery-planning prototype. Fictional project. Delay one task and see what moves.</p><Planner/></div></div></section>
 
-  <section id="about"><div className="wrap about"><Image src={site.photos.about} alt="Chika sitting on a ledge in a sunny garden courtyard" width={1659} height={2212}/>
+  <section id="about"><div className="wrap about"><Image src={site.photos.about} alt="Chika sitting on a ledge in a sunny garden courtyard" width={1920} height={2560}/>
     <div><h2>About</h2>
     <p>I’ve worked for 13 years, the last 8 as a product manager, across streaming, mobility-fintech, e-commerce and now travel. I like products where several devices, teams or systems have to work together, and I like testing an idea in a prototype before anyone commits to building it.</p>
     <ul className="tl">{timeline.map(t=><li key={t.org}><b>{t.org}</b>, {t.role}<br/><span className="mono">{t.dates}</span></li>)}</ul>
