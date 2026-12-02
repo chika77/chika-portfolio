@@ -156,7 +156,7 @@ export default function Home() {
     <section id="contact" className="contact"><div className="wrap">
       <p className="eyebrow"><span>08</span> Contact</p>
       <h2 className="huge">Let’s build something <em>useful</em>.</h2>
-      <p className="lead">Got a product problem, a role, or just want to talk about ops-heavy products? My inbox is open.</p>
+      <p className="lead">I’m happy to talk about Product Management roles, 0-to-1 launches, or advising teams scaling across African and global markets.</p>
       {links.length ? <div className="row">
         {site.links.email && <a className="btn primary" href={`mailto:${site.links.email}`}>{site.links.email}</a>}
         {site.links.email && <CopyEmail email={site.links.email} />}
