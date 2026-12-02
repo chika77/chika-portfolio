@@ -2,11 +2,13 @@ import "./globals.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site, projects } from "@/content/site";
-import { LagosClock, Effects, CommandPalette, PaletteButton, ThemeToggle } from "@/components/Interactive";
+import { LagosClock, Effects, CommandPalette, PaletteButton, ThemeToggle, MobileMenu } from "@/components/Interactive";
 
 export const metadata: Metadata = {
   title: "Chika Enudi · Senior Product Manager",
   description: "Senior Product Manager in Lagos. 8+ years shipping streaming, mobility, e-commerce and travel products across 13+ markets.",
+  openGraph: { title: "Chika Enudi · Senior Product Manager", description: "I turn messy operations into products people actually use. 8+ years across streaming, mobility, e-commerce and travel.", type: "website" },
+  twitter: { card: "summary_large_image", title: "Chika Enudi · Senior Product Manager", description: "I turn messy operations into products people actually use." },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -20,7 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <a className="skip" href="#main">Skip to content</a>
-        <nav className="nav">
+        <nav className="nav" aria-label="Main">
           <div className="nav-in">
             <Link href="/" className="logo"><span className="dot" aria-hidden />chika<span className="dim">.enudi</span></Link>
             <div className="nav-links">
@@ -29,7 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/#experience">Experience</Link>
               <Link href="/#about">About</Link>
             </div>
-            <div className="nav-right"><LagosClock /><PaletteButton /><ThemeToggle /><Link className="btn small" href="/#contact">Say hi</Link></div>
+            <div className="nav-right"><LagosClock /><PaletteButton /><ThemeToggle /><Link className="btn small" href="/#contact">Say hi</Link><MobileMenu /></div>
           </div>
         </nav>
         <main id="main">{children}</main>

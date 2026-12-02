@@ -6,7 +6,7 @@ import { Rotator, CopyEmail } from "@/components/Interactive";
 
 const Ill = () => <span className="tag ill">Illustrative</span>;
 const Prog = () => <span className="tag live"><span className="pulse" aria-hidden />In progress</span>;
-const Head = ({ n, label, title, sub }: { n: string; label: string; title: React.ReactNode; sub?: string }) => (
+const Head = ({ n, label, title, sub }: { n: string; label: string; title: React.ReactNode; sub?: React.ReactNode }) => (
   <div className="head" data-reveal>
     <p className="eyebrow"><span>{n}</span> {label}</p>
     <h2>{title}</h2>
@@ -82,7 +82,7 @@ export default function Home() {
 
     {/* DEVICES */}
     <section><div className="wrap">
-      <Head n="03" label="Accelerate Plus" title={<>One account, <em>three screens</em></>} sub="Scroll to move from laptop to phone to TV. Scroll up to go back." />
+      <Head n="03" label="Accelerate Plus" title={<>One account, <em>three screens</em></>} sub={<><span className="only-desk">Scroll to move from laptop to phone to TV. Scroll up to go back.</span><span className="only-mob">The same account and library on laptop, phone and TV.</span></>} />
     </div><DeviceScroll /></section>
 
     <section><div className="wrap">
@@ -138,13 +138,13 @@ export default function Home() {
     {/* ABOUT */}
     <section id="about"><div className="wrap about">
       <div className="about-photo" data-reveal>
-        <Image src={site.photos.about} alt="Chika sitting on a ledge in a sunny garden courtyard" width={1920} height={2560} />
+        <Image src={site.photos.about} alt="Chika sitting on a ledge in a sunny garden courtyard" width={1200} height={1600} />
       </div>
       <div>
         <Head n="07" label="About" title={<>Hi, I’m <em>Chika</em> 👋</>} />
         <p data-reveal>I’ve worked for 13 years, the last 8 as a product manager, across streaming, mobility-fintech, e-commerce and now travel. I started in operations at Jumia, so I know how the back office really works and who it is built for.</p>
         <p data-reveal>I like products where several devices, teams or systems have to work together, and I like testing an idea in a prototype before anyone commits to building it.</p>
-        <div className="card side-project spot" data-reveal><p className="eyebrow"><span>side quest</span> ACT NG</p><p>A civic accountability MVP I built with Next.js and Supabase to help connect Nigerian citizens with their government.</p></div>
+        <div className="card side-project spot" data-reveal><p className="eyebrow"><span>side quest</span> ACT NG <span className="tag live" style={{ marginLeft: 8, marginBottom: 0 }}><span className="pulse" aria-hidden />In progress</span></p><p>A civic accountability MVP I built with Next.js and Supabase to help connect Nigerian citizens with their government.</p></div>
         <h3 className="sub">Achievements unlocked</h3>
         <ul className="certs" data-reveal>{certs.map(c => { const i = c.lastIndexOf(", "); return <li key={c}><span>{c.slice(0, i)}</span><span className="mono dim">{c.slice(i + 2)}</span></li>; })}</ul>
         <p className="mono dim small">BSc Industrial Physics, University of Benin</p>
