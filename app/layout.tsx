@@ -2,7 +2,7 @@ import "./globals.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site, projects } from "@/content/site";
-import { LagosClock, Effects, CommandPalette, PaletteButton } from "@/components/Interactive";
+import { LagosClock, Effects, CommandPalette, PaletteButton, ThemeToggle } from "@/components/Interactive";
 
 export const metadata: Metadata = {
   title: "Chika Enudi · Senior Product Manager",
@@ -11,8 +11,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}` }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" />
@@ -28,7 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/#experience">Experience</Link>
               <Link href="/#about">About</Link>
             </div>
-            <div className="nav-right"><LagosClock /><PaletteButton /><Link className="btn small" href="/#contact">Say hi</Link></div>
+            <div className="nav-right"><LagosClock /><PaletteButton /><ThemeToggle /><Link className="btn small" href="/#contact">Say hi</Link></div>
           </div>
         </nav>
         <main id="main">{children}</main>

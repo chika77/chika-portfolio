@@ -35,17 +35,17 @@ export function CrossSell(){
     <div className="result" aria-live="polite">{journey[i].o}</div></div>);
 }
 
-const caps=[["Laptop","Browse and manage your account. Everything starts here.","Same account, same library"],["Phone","Resume where you stopped. Pay in naira or US dollars.","Playback position syncs"],["TV","Lean back. Big screen, simple controls.","Subscription, ads or pay-per-view all work"]];
-function Ui({n,label}:{n:number;label:string}){return <div className="ui"><div className="ui-hero"><b>Featured tonight</b><span>Play</span></div><div className="ui-row">{Array.from({length:n},(_,i)=><i key={i} className={`t${i%4}`}/>)}</div><small>{label} · illustrative UI</small></div>}
+const caps=[["Laptop","Browse and manage your account. Everything starts here.","Same account, same library","/accelerate/laptop.jpg"],["Phone","Resume where you stopped. Pay in naira or US dollars.","Playback position syncs","/accelerate/phone.jpg"],["TV","Lean back. Big screen, simple controls.","Subscription, ads or pay-per-view all work","/accelerate/tv.jpg"]];
 export function DeviceScroll(){
   const [s,setS]=useState(0); const {scrollYProgress}=useScroll();
   const [ref,setRef]=useState<HTMLDivElement|null>(null);
   useMotionValueEvent(scrollYProgress,"change",()=>{ if(!ref) return; const r=ref.getBoundingClientRect(); const p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight))); setS(p<.34?0:p<.67?1:2);});
   return(<>
     <div className="pin" ref={setRef}><div className="stick">
-      <div className={`dev s${s}`} aria-hidden><Ui n={[4,2,5][s]} label={caps[s][0]}/></div>
-      <p className="mono" style={{textAlign:"center"}} aria-live="polite"><b>{caps[s][0]}:</b> {caps[s][1]}<br/>Must work on all three: {caps[s][2]}.</p></div></div>
-    <div className="stack">{caps.map(c=><div key={c[0]}><div className="dev"><Ui n={[4,2,5][caps.indexOf(c)]} label={c[0]}/></div><p><b>{c[0]}:</b> {c[1]} Must work on all three: {c[2]}.</p></div>)}</div></>);
+      <div className="dev-steps" aria-hidden>{caps.map((c,i)=><span key={c[0]} className={i===s?"on":""}>{c[0]}</span>)}</div>
+      <div className={`dev d${s}`}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={caps[s][3]} alt={`Accelerate Plus on ${caps[s][0].toLowerCase()}`}/></div>
+      <p className="dev-cap" aria-live="polite"><b>{caps[s][0]}:</b> {caps[s][1]} Must work on all three: {caps[s][2]}.</p></div></div>
+    <div className="stack">{caps.map(c=><div key={c[0]}><div className={`dev ${c[0]==="Phone"?"phone":""}`}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={c[3]} alt={`Accelerate Plus on ${c[0].toLowerCase()}`} loading="lazy"/></div><p className="dev-cap"><b>{c[0]}:</b> {c[1]} Must work on all three: {c[2]}.</p></div>)}</div></>);
 }
 
 const trips=[["Driver A","42 trips"],["Driver B","31 trips"],["Driver C","18 trips"]], online=[["Driver A","Online 8.5 h"],["Driver B","Online 6 h"],["Driver C","Offline"]], loc=[["Driver A","Zone North"],["Driver B","Zone Central"],["Driver C","Last seen Zone South"]];

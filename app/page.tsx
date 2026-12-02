@@ -14,6 +14,8 @@ const Head = ({ n, label, title, sub }: { n: string; label: string; title: React
   </div>
 );
 
+const years = (d: string) => { const y = d.match(/\d{4}/g) ?? []; return /present/i.test(d) ? `${y[0]} – Now` : y[0] === y[1] ? y[0] : `${y[0]} – ${y[1]}`; };
+
 const ticker = ["Wakanow", "✦ 90K+ downloads", "Accelerate Plus", "✦ 13 markets", "Moove", "✦ 50K orders a day", "Jumia", "✦ 3.1M Prime subscribers", "Web · Mobile · Smart TV", "✦ +25% watch time"];
 
 export default function Home() {
@@ -111,9 +113,9 @@ export default function Home() {
       <ol className="log">
         {timeline.map((t, i) => (
           <li key={t.org + t.role} data-reveal>
-            <span className="hash mono">{["a3f9c21", "7be04d2", "c41e8a9", "e92b7f0", "1d5a3c6", "f08c2be"][i]}</span>
+            <span className="hash mono">{years(t.dates)}</span>
             <div className="log-body">
-              <div className="log-top"><b>{t.role}</b> <span className="at">@ {t.org}</span>{t.now && <span className="tag live"><span className="pulse" aria-hidden />HEAD</span>}</div>
+              <div className="log-top"><b>{t.role}</b> <span className="at">@ {t.org}</span></div>
               <p className="mono dim small">{t.dates} · {t.where}</p>
               <p>{t.note}</p>
             </div>
