@@ -111,3 +111,19 @@ export function CommandPalette({ email, cv, linkedin, work }: { email: string; c
 export function PaletteButton() {
   return <button className="kbtn" onClick={() => window.dispatchEvent(new Event("open-palette"))} aria-label="Open command menu"><kbd>⌘</kbd><kbd>K</kbd></button>;
 }
+
+/* Light / dark switch. Dark is the default; the choice is remembered on this device. */
+export function ThemeToggle() {
+  const [light, setLight] = useState(false);
+  useEffect(() => { setLight(document.documentElement.dataset.theme === "light"); }, []);
+  const flip = () => {
+    const next = !light; setLight(next);
+    document.documentElement.dataset.theme = next ? "light" : "dark";
+    try { localStorage.setItem("theme", next ? "light" : "dark"); } catch {}
+  };
+  return (
+    <button className="theme-btn" onClick={flip} aria-label={light ? "Switch to dark theme" : "Switch to light theme"} title={light ? "Dark mode" : "Light mode"}>
+      {light ? "☾" : "☀"}
+    </button>
+  );
+}
