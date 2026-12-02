@@ -12,10 +12,19 @@ export type Project = {
   sourceNotes: string[]; // NEVER rendered. Park unconfirmed details here.
 };
 export const timeline = [
-  { org: "Wakanow", role: "Senior Product Manager", dates: "Aug 2026 to present" },
-  { org: "Accelerate Plus", role: "Head of Product", dates: "Apr 2024 to Sep 2025" },
-  { org: "Moove", role: "Senior Product Manager", dates: "Dec 2021 to Sep 2023" },
-  { org: "Jumia", role: "Product Manager, earlier Operations Associate", dates: "Mar 2015 to Nov 2021" },
+  { org: "Wakanow", role: "Senior Product Manager", dates: "Aug 2026 to present", where: "Lagos · Hybrid", note: "Discovery across the Wakanow Group ecosystem (Wakanow, Kalabash, Onburd, Nairabox) and the Visa Portal journey.", now: true },
+  { org: "Accelerate Plus", role: "Head of Product", dates: "Apr 2024 to Sep 2025", where: "Lagos · Hybrid", note: "0-to-1 streaming platform across web, mobile and smart TV. 90K+ downloads, +15% renewal MRR, +25% watch time." },
+  { org: "Moove", role: "Senior Product Manager", dates: "Dec 2021 to Sep 2023", where: "Dubai · Remote", note: "M360 ops platform across 13 markets and ~10K drivers. +15-25% driver productivity, -50% manual errors." },
+  { org: "Jumia", role: "Product Manager", dates: "Oct 2018 to Nov 2021", where: "Lagos", note: "E-commerce at 5M+ SKUs and up to 50K orders a day. Online returns, unified messaging, Jumia Prime (3.1M subscribers)." },
+  { org: "Jumia", role: "Operations Associate", dates: "Mar 2015 to Oct 2018", where: "Lagos", note: "Vendor operations, returns and cancellation SLAs. Where I learned how the back office really works." },
+  { org: "Ringier NG", role: "Account Developer", dates: "Oct 2014 to Feb 2015", where: "Lagos", note: "Onboarded merchants and trained them on platform tools." },
+];
+export const summary = "Product leader with 8+ years building and scaling consumer and enterprise platforms in e-commerce, marketplaces, mobility-fintech and media. I'm known for shipping operational automation that moves real numbers.";
+export const toolbox: { group: string; items: string[] }[] = [
+  { group: "Product", items: ["Product strategy", "Discovery", "Roadmaps", "0-to-1", "Go-to-market", "A/B testing", "User research", "DAU/MAU analysis"] },
+  { group: "Technical", items: ["APIs", "Microservices", "Data pipelines", "SQL / T-SQL", "System integration", "LLMs & AI agents", "AI governance", "HTML / CSS"] },
+  { group: "Domain", items: ["E-commerce", "Marketplaces", "Supply chain", "B2B SaaS", "Streaming & DRM", "Access control", "Data migration"] },
+  { group: "Tools", items: ["Jira", "Confluence", "Miro", "Power BI", "QuickSight", "Freshworks", "DataDog", "Claude", "Cursor"] },
 ];
 export const certs = [
   "Oracle: Cloud Infrastructure AI Foundation, 2025",
@@ -27,7 +36,7 @@ export const certs = [
   "Product School: Product Management, 2021",
   "Microsoft: Data Analysis and Visualisation, Transact-SQL, 2019",
 ];
-export const stats = [["13 yrs","working, 8 as a PM"],["13","markets on Moove M360"],["90K+","Accelerate Plus downloads"],["50K","orders a day at Jumia"]];
+export const stats = [["8+ yrs","as a product manager"],["13","markets on Moove M360"],["90K+","Accelerate Plus downloads"],["3.1M","Jumia Prime subscribers"]];
 export const skills = [
   { skill: "0-to-1 and multi-device launches", proof: "Accelerate Plus: web, mobile and TV, including DRM, geo-blocking and hybrid SVOD/AVOD/TVOD pricing in NGN and USD." },
   { skill: "Operations visibility and data", proof: "Moove M360: trip tracking, supply-hour visibility and real-time dashboards across 13 markets." },

@@ -1,6 +1,46 @@
 import "./globals.css";
 import type { Metadata } from "next";
-export const metadata: Metadata = { title: "Chika Enudi, Product Manager", description: "Product Manager in Lagos. Streaming, mobility, e-commerce and travel products." };
+import Link from "next/link";
+import { site, projects } from "@/content/site";
+import { LagosClock, Effects, CommandPalette, PaletteButton } from "@/components/Interactive";
+
+export const metadata: Metadata = {
+  title: "Chika Enudi · Senior Product Manager",
+  description: "Senior Product Manager in Lagos. 8+ years shipping streaming, mobility, e-commerce and travel products across 13+ markets.",
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="en"><head><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin=""/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap"/></head><body>{children}</body></html>;
+  return (
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" />
+      </head>
+      <body>
+        <a className="skip" href="#main">Skip to content</a>
+        <nav className="nav">
+          <div className="nav-in">
+            <Link href="/" className="logo"><span className="dot" aria-hidden />chika<span className="dim">.enudi</span></Link>
+            <div className="nav-links">
+              <Link href="/#work">Work</Link>
+              <Link href="/#ai">AI</Link>
+              <Link href="/#experience">Experience</Link>
+              <Link href="/#about">About</Link>
+            </div>
+            <div className="nav-right"><LagosClock /><PaletteButton /><Link className="btn small" href="/#contact">Say hi</Link></div>
+          </div>
+        </nav>
+        <main id="main">{children}</main>
+        <footer className="foot">
+          <div className="wrap foot-in">
+            <span>© {new Date().getFullYear()} Chika Enudi</span>
+            <span className="mono dim">Built with Next.js, prototyped with AI · press <kbd>⌘</kbd><kbd>K</kbd> to jump around</span>
+          </div>
+        </footer>
+        <CommandPalette email={site.links.email} cv={site.cv} linkedin={site.links.linkedin} work={projects.map(p => ({ slug: p.slug, title: p.title }))} />
+        <Effects />
+      </body>
+    </html>
+  );
 }
