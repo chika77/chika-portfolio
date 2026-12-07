@@ -9,6 +9,7 @@ export type Project = {
   slug: string; title: string; kicker: string; color: string; preview: string;
   problem: string; role: string; decisions: string[]; shipped: string[];
   outcomes: { label: string; value: string }[]; // verified only
+  tools?: { intro: string; items: { name: string; text: string; points: string[] }[] }; // internal tools behind the product
   sourceNotes: string[]; // NEVER rendered. Park unconfirmed details here.
 };
 export const timeline = [
@@ -51,7 +52,14 @@ export const projects: Project[] = [
     decisions: ["Launch across web, mobile and smart TV so viewers can move between devices.", "Ship a hybrid subscription, ad-supported and pay-per-view model with geo-based pricing in NGN and USD.", "Build DRM, geo-blocking and access control so premium content deals could close.", "Redesign onboarding and renewal workflows, and use analytics dashboards to shorten decision cycles from weeks to days.", "Manage vendor selection, scope and delivery planning to protect the launch date and budget."],
     shipped: ["A streaming platform live across web, mobile and TV.", "A hybrid SVOD/AVOD/TVOD monetisation model.", "ML-powered content recommendations and automated tagging.", "Adaptive bitrate and delivery optimisations."],
     outcomes: [{ label: "App downloads in early release", value: "90K+" }, { label: "Renewal MRR, after the monetisation and pricing work", value: "+15%" }, { label: "Monthly churn, after onboarding and renewal redesign", value: "-3 to -6 pts" }, { label: "Average watch time, after recommendations and tagging", value: "+25%" }, { label: "Buffering rates", value: "~-40%" }, { label: "Development costs saved", value: "$25,000" }],
-    sourceNotes: ["Platforms Chika listed (8 items, hero says seven): Android, iOS, Chrome TV, Apple TV, LG webOS, Samsung Tizen, web, Amazon Fire TV. Confirm the count, then publish the list."] },
+    tools: { intro: "Viewers only see the apps. Behind them, I owned the internal tools that kept the catalogue fresh and told us what was working.",
+      items: [
+        { name: "Admin portal", text: "Where my team added content and scheduled when it went live, without waiting on engineering.",
+          points: ["Add titles, episodes, artwork and metadata", "Schedule releases ahead of time", "Set how each title is sold: subscription, ads or pay-per-view", "Control where each title can be watched, to meet licensing terms"] },
+        { name: "Analytics dashboards", text: "The numbers we used to decide what to fix, what to promote and what to price differently.",
+          points: ["Viewing and watch time", "Subscriptions, renewals and churn", "Playback quality, such as buffering", "Content performance, to guide what we promoted"] },
+      ] },
+    sourceNotes: ["Admin portal and analytics bullets are drafted from Chika's description. Confirm the features and add real screenshots to public/accelerate/.", "Platforms Chika listed (8 items, hero says seven): Android, iOS, Chrome TV, Apple TV, LG webOS, Samsung Tizen, web, Amazon Fire TV. Confirm the count, then publish the list."] },
   { slug: "moove-m360", title: "Moove M360", kicker: "Driver productivity, in one view", color: "var(--lime)",
     preview: "I led a revamp of the operations platform used to monitor driver productivity across 13 markets.",
     problem: "Operations teams across 13 markets and about 10,000 drivers needed clearer visibility of trips, supply hours, performance and driver location, and relied on manual, spreadsheet-based work.",

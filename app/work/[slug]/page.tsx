@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/content/site";
-import { ReturnsFlow, MooveDemo } from "@/components/Demos";
+import { AccelerateAside, MooveAside, ReturnsAside, ContentScheduler, AnalyticsBoard } from "@/components/CaseVisuals";
 
 export function generateStaticParams() { return projects.map(p => ({ slug: p.slug })); }
 
@@ -34,13 +34,30 @@ export default async function Case({ params }: { params: Promise<{ slug: string 
       <div className="outcomes">{p.outcomes.map(o => <div className="stat spot" key={o.label}><b>{o.value}</b><span>{o.label}</span></div>)}</div>
     </div></section>}
 
-    <section><div className="wrap case-body">
-      <div className="case-block"><p className="eyebrow"><span>01</span> The problem</p><p className="big-p">{p.problem}</p></div>
-      <div className="case-block"><p className="eyebrow"><span>02</span> Decisions I made</p><ol className="steps">{p.decisions.map(d => <li key={d}>{d}</li>)}</ol></div>
-      <div className="case-block"><p className="eyebrow"><span>03</span> What shipped</p><ul className="shipped">{p.shipped.map(d => <li key={d}>{d}</li>)}</ul></div>
-      {slug === "moove-m360" && <div className="card"><p className="eyebrow"><span>demo</span> Sample data</p><MooveDemo /></div>}
-      {slug === "jumia-online-returns" && <div className="card"><p className="eyebrow"><span>demo</span> Illustrative journey</p><ReturnsFlow /></div>}
+    <section><div className="wrap case-grid">
+      <div className="case-body">
+        <div className="case-block"><p className="eyebrow"><span>01</span> The problem</p><p className="big-p">{p.problem}</p></div>
+        <div className="case-block"><p className="eyebrow"><span>02</span> Decisions I made</p><ol className="steps">{p.decisions.map(d => <li key={d}>{d}</li>)}</ol></div>
+        <div className="case-block"><p className="eyebrow"><span>03</span> What shipped</p><ul className="shipped">{p.shipped.map(d => <li key={d}>{d}</li>)}</ul></div>
+      </div>
+      <aside className="case-aside" style={{ ["--accent" as string]: p.color }}>
+        {slug === "accelerate-plus" && <AccelerateAside />}
+        {slug === "moove-m360" && <MooveAside />}
+        {slug === "jumia-online-returns" && <ReturnsAside />}
+      </aside>
     </div></section>
+
+    {p.tools && <section className="alt"><div className="wrap">
+      <p className="eyebrow"><span>04</span> Behind the screens</p>
+      <h2>The tools that <em>ran</em> the product</h2>
+      <p className="lead">{p.tools.intro}</p>
+      <div className="tools">
+        {p.tools.items.map((t, k) => <div className="tool" key={t.name}>
+          <div><h3>{t.name}</h3><p className="dim">{t.text}</p><ul className="shipped">{t.points.map(x => <li key={x}>{x}</li>)}</ul></div>
+          {k === 0 ? <ContentScheduler /> : <AnalyticsBoard />}
+        </div>)}
+      </div>
+    </div></section>}
 
     <section className="alt"><div className="wrap next">
       <p className="eyebrow"><span>next</span> Up next</p>
