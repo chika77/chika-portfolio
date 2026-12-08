@@ -16,9 +16,17 @@ export function LagosClock() {
 export function Effects() {
   useEffect(() => {
     document.documentElement.classList.add("js");
-    const els = document.querySelectorAll<HTMLElement>("[data-reveal]");
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
-    els.forEach(el => io.observe(el));
+    // This lives in the root layout and mounts once, so it must also pick up
+    // [data-reveal] elements that appear later (e.g. after navigating back to the
+    // home page client-side). Otherwise they stay at opacity 0 until a refresh.
+    const watch = (root: ParentNode) => {
+      if (root instanceof HTMLElement && root.matches("[data-reveal]:not(.in)")) io.observe(root);
+      root.querySelectorAll<HTMLElement>("[data-reveal]:not(.in)").forEach(el => io.observe(el));
+    };
+    watch(document);
+    const mo = new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n instanceof HTMLElement) watch(n); })));
+    mo.observe(document.body, { childList: true, subtree: true });
     const move = (e: PointerEvent) => {
       const el = (e.target as HTMLElement)?.closest?.<HTMLElement>(".spot");
       if (!el) return;
@@ -27,7 +35,7 @@ export function Effects() {
       el.style.setProperty("--my", `${e.clientY - r.top}px`);
     };
     window.addEventListener("pointermove", move, { passive: true });
-    return () => { io.disconnect(); window.removeEventListener("pointermove", move); };
+    return () => { io.disconnect(); mo.disconnect(); window.removeEventListener("pointermove", move); };
   }, []);
   return null;
 }
