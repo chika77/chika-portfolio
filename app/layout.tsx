@@ -5,6 +5,7 @@ import { site, projects } from "@/content/site";
 import { LagosClock, Effects, CommandPalette, PaletteButton, ThemeToggle, MobileMenu } from "@/components/Interactive";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://chika-portfolio.vercel.app"),
   title: "Chika Enudi · Senior Product Manager",
   description: "Senior Product Manager in Lagos. 8+ years shipping streaming, mobility, e-commerce and travel products, including an operations platform used in 13 markets.",
   openGraph: { title: "Chika Enudi · Senior Product Manager", description: "I turn messy operations into products people actually use. 8+ years across streaming, mobility, e-commerce and travel.", type: "website" },
