@@ -38,7 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="foot">
           <div className="wrap foot-in">
             <span>© {new Date().getFullYear()} Chika Enudi</span>
-            <span className="mono dim">Built with Next.js, prototyped with AI · press <kbd>⌘</kbd><kbd>K</kbd> to jump around</span>
+            <span className="mono dim">Built with Next.js, prototyped with AI<span className="only-desk"> · press <kbd>⌘</kbd><kbd>K</kbd> to jump around</span></span>
           </div>
         </footer>
         <CommandPalette email={site.links.email} cv={site.cv} linkedin={site.links.linkedin} work={projects.map(p => ({ slug: p.slug, title: p.title }))} />

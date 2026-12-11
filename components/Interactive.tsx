@@ -117,7 +117,7 @@ export function CommandPalette({ email, cv, linkedin, work }: { email: string; c
 }
 
 export function PaletteButton() {
-  return <button className="kbtn" onClick={() => window.dispatchEvent(new Event("open-palette"))} aria-label="Open command menu"><kbd>⌘</kbd><kbd>K</kbd></button>;
+  return <button className="kbtn" onClick={() => window.dispatchEvent(new Event("open-palette"))} aria-label="⌘K: open command menu"><kbd>⌘</kbd><kbd>K</kbd></button>;
 }
 
 /* Light / dark switch. Dark is the default; the choice is remembered on this device. */
