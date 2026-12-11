@@ -28,7 +28,7 @@ export default function Home() {
         <div className="hero-copy">
           <p className="status"><span className="pulse" aria-hidden /> Currently: Senior PM at Wakanow</p>
           <h1>I turn messy operations into products people <em>actually</em> use.</h1>
-          <p className="hero-sub">I’m Chika, a product manager in Lagos with 8+ years shipping <Rotator words={["streaming platforms", "mobility tools", "e-commerce flows", "travel products"]} /> across 13+ markets.</p>
+          <p className="hero-sub">I’m Chika, a product manager in Lagos with 8+ years shipping <Rotator words={["streaming platforms", "mobility tools", "e-commerce flows", "travel products"]} />, including an operations platform used in 13 markets.</p>
           <div className="row">
             <a className="btn primary" href="#work">See my work <span aria-hidden>↘</span></a>
             {site.cv && <a className="btn ghost" href={site.cv} download>Download CV</a>}
